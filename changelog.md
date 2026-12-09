@@ -5,10 +5,17 @@
 
 ### Unreleased ###
 
+#### Fix ####
+
+* Fix: TikTok embeds after TikTok changed its oEmbed response. The embed is now built from `embed_product_id` and the `player/v1` URL instead of the removed blockquote markup. See [commit](https://github.com/nextgenthemes/advanced-responsive-video-embedder/commit/6188f22d663c714bce58a2be9254e9d093d4bb66).
 * Fix: Stored XSS via HTML5 video source attributes (`mp4`, `m4v`, `webm`, `ogv`, `av1mp4` and `url`); source attributes are now escaped. See [commit](https://github.com/nextgenthemes/advanced-responsive-video-embedder/commit/6c57a05428b4b17f8c89f72346eb5cb511c5163d).
 * Fix: Arbitrary HTML injection via the internal `video_sources_html` shortcode attribute; it is no longer accepted as input. See [commit](https://github.com/nextgenthemes/advanced-responsive-video-embedder/commit/6c57a05428b4b17f8c89f72346eb5cb511c5163d).
 * Fix: Only allow `http` and `https` URLs for media sources, thumbnails and embeds, blocking `javascript:`, `file:` and similar schemes. See [wp-settings commit](https://github.com/nextgenthemes/wp-settings/commit/83ea694864d6502e8f60ffaddd24303988f88ae2).
 * Fix: Escaped lightbox link titles and sanitized link URLs in ARVE Pro. See [ARVE Pro commit](https://github.com/nextgenthemes/arve-pro/commit/d22e1956ac6468595f03b6789827c5ebe5acbc7b).
+
+#### Improved ####
+
+* Improved: TikTok autoplay support. See [commit](https://github.com/nextgenthemes/advanced-responsive-video-embedder/commit/6188f22d663c714bce58a2be9254e9d093d4bb66).
 * Improved: Tested up to WordPress 7.2. See [commit](https://github.com/nextgenthemes/advanced-responsive-video-embedder/commit/ed600245a8dc6fc9a550d0fea4b306375ff36160).
 * Improved: The plugin name is only shortened in the admin plugins list, the product name is unchanged. See [commit](https://github.com/nextgenthemes/advanced-responsive-video-embedder/commit/ed600245a8dc6fc9a550d0fea4b306375ff36160).
 
