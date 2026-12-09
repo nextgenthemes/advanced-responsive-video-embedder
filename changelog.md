@@ -11,7 +11,6 @@
 * Stored XSS via HTML5 video source attributes (`mp4`, `m4v`, `webm`, `ogv`, `av1mp4` and `url`); source attributes are now escaped. Thanks to researcher viethoang2508 for discovering and reporting this. See commit [6c57a054].
 * Arbitrary HTML injection via the internal `video_sources_html` shortcode attribute; it is no longer accepted as input. See commit [6c57a054].
 * Only allow `http` and `https` URLs for media sources, thumbnails and embeds, blocking `javascript:`, `file:` and similar schemes. See wp-settings commit [83ea6948].
-* Escaped lightbox link titles and sanitized link URLs in ARVE Pro. See ARVE Pro commit [d22e1956].
 
 #### Improved ####
 
@@ -71,5 +70,4 @@
 [6188f22d]: https://github.com/nextgenthemes/advanced-responsive-video-embedder/commit/6188f22d663c714bce58a2be9254e9d093d4bb66
 [6c57a054]: https://github.com/nextgenthemes/advanced-responsive-video-embedder/commit/6c57a05428b4b17f8c89f72346eb5cb511c5163d
 [83ea6948]: https://github.com/nextgenthemes/wp-settings/commit/83ea694864d6502e8f60ffaddd24303988f88ae2
-[d22e1956]: https://github.com/nextgenthemes/arve-pro/commit/d22e1956ac6468595f03b6789827c5ebe5acbc7b
 [ed600245]: https://github.com/nextgenthemes/advanced-responsive-video-embedder/commit/ed600245a8dc6fc9a550d0fea4b306375ff36160
