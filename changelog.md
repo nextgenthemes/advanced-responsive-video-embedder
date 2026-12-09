@@ -7,17 +7,17 @@
 
 #### Fix ####
 
-* Fix: TikTok embeds after TikTok changed its oEmbed response. The embed is now built from `embed_product_id` and the `player/v1` URL instead of the removed blockquote markup. See [commit](https://github.com/nextgenthemes/advanced-responsive-video-embedder/commit/6188f22d663c714bce58a2be9254e9d093d4bb66).
-* Fix: Stored XSS via HTML5 video source attributes (`mp4`, `m4v`, `webm`, `ogv`, `av1mp4` and `url`); source attributes are now escaped. See [commit](https://github.com/nextgenthemes/advanced-responsive-video-embedder/commit/6c57a05428b4b17f8c89f72346eb5cb511c5163d).
-* Fix: Arbitrary HTML injection via the internal `video_sources_html` shortcode attribute; it is no longer accepted as input. See [commit](https://github.com/nextgenthemes/advanced-responsive-video-embedder/commit/6c57a05428b4b17f8c89f72346eb5cb511c5163d).
-* Fix: Only allow `http` and `https` URLs for media sources, thumbnails and embeds, blocking `javascript:`, `file:` and similar schemes. See [wp-settings commit](https://github.com/nextgenthemes/wp-settings/commit/83ea694864d6502e8f60ffaddd24303988f88ae2).
-* Fix: Escaped lightbox link titles and sanitized link URLs in ARVE Pro. See [ARVE Pro commit](https://github.com/nextgenthemes/arve-pro/commit/d22e1956ac6468595f03b6789827c5ebe5acbc7b).
+* TikTok embeds after TikTok changed its oEmbed response. The embed is now built from `embed_product_id` and the `player/v1` URL instead of the removed blockquote markup. See commit [6188f22d].
+* Stored XSS via HTML5 video source attributes (`mp4`, `m4v`, `webm`, `ogv`, `av1mp4` and `url`); source attributes are now escaped. Thanks to researcher viethoang2508 for discovering and reporting this. See commit [6c57a054].
+* Arbitrary HTML injection via the internal `video_sources_html` shortcode attribute; it is no longer accepted as input. See commit [6c57a054].
+* Only allow `http` and `https` URLs for media sources, thumbnails and embeds, blocking `javascript:`, `file:` and similar schemes. See wp-settings commit [83ea6948].
+* Escaped lightbox link titles and sanitized link URLs in ARVE Pro. See ARVE Pro commit [d22e1956].
 
 #### Improved ####
 
-* Improved: TikTok autoplay support. See [commit](https://github.com/nextgenthemes/advanced-responsive-video-embedder/commit/6188f22d663c714bce58a2be9254e9d093d4bb66).
-* Improved: Tested up to WordPress 7.2. See [commit](https://github.com/nextgenthemes/advanced-responsive-video-embedder/commit/ed600245a8dc6fc9a550d0fea4b306375ff36160).
-* Improved: The plugin name is only shortened in the admin plugins list, the product name is unchanged. See [commit](https://github.com/nextgenthemes/advanced-responsive-video-embedder/commit/ed600245a8dc6fc9a550d0fea4b306375ff36160).
+* TikTok autoplay support. See commit [6188f22d].
+* Tested up to WordPress 7.2. See commit [ed600245].
+* The plugin name is only shortened in the admin plugins list, the product name is unchanged. See commit [ed600245].
 
 ### 2026-10-10 10.9.5 ###
 
@@ -67,3 +67,9 @@
 * New: Added `#t=0.1` to HTML5 video sources to fix Safari not showing still frames.
 
 [Older Changes](https://github.com/nextgenthemes/advanced-responsive-video-embedder/blob/master/changelog-old.md)
+
+[6188f22d]: https://github.com/nextgenthemes/advanced-responsive-video-embedder/commit/6188f22d663c714bce58a2be9254e9d093d4bb66
+[6c57a054]: https://github.com/nextgenthemes/advanced-responsive-video-embedder/commit/6c57a05428b4b17f8c89f72346eb5cb511c5163d
+[83ea6948]: https://github.com/nextgenthemes/wp-settings/commit/83ea694864d6502e8f60ffaddd24303988f88ae2
+[d22e1956]: https://github.com/nextgenthemes/arve-pro/commit/d22e1956ac6468595f03b6789827c5ebe5acbc7b
+[ed600245]: https://github.com/nextgenthemes/advanced-responsive-video-embedder/commit/ed600245a8dc6fc9a550d0fea4b306375ff36160
