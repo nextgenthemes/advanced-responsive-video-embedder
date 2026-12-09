@@ -10,4 +10,4 @@ mv src/block/block.json.new src/block/block.json
 
 pnpm run build-assets
 
-../wp-settings/bin/build-and-update.sh
+../wp-settings/bin/build-and-update.nu
