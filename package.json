@@ -8,12 +8,12 @@
 		"test": "cd ../.. && phpunit --testsuite advanced-responsive-video-embedder; phpunit --testsuite advanced-responsive-video-embedder --group no-addons"
 	},
 	"dependencies": {
-		"@wordpress/interactivity": "*",
+		"@wordpress/interactivity": "^8.3.0",
 		"clsx": "^2.1.1"
 	},
 	"devDependencies": {
-		"@wordpress/scripts": "^34.1.0",
-		"webpack-notifier": "^1.15.0"
+		"@wordpress/scripts": "^34.2.0",
+		"webpack-notifier": "^1.17.0"
 	},
 	"ngt-bind": {
 		"sym-plugin": true
