@@ -314,7 +314,6 @@ function shortcode_pairs(): array {
 			'iframe_name'        => '',
 			'brightcove_player'  => '',
 			'brightcove_embed'   => '',
-			'video_sources_html' => '',
 			'post_id'            => '',
 			'thumbnail_fallback' => '', # Pro
 			'oembed_data'        => null,

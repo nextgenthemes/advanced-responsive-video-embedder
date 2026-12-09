@@ -153,4 +153,25 @@ class Tests_Validation extends WP_UnitTestCase {
 	public function test_validate_type_int_invalid(): void {
 		$this->assertSame( 0, validate_type_int( 'test', 'abc' ) );
 	}
+
+	public function test_validate_url_javascript_scheme(): void {
+		$this->assertSame( '', validate_url( 'mp4', 'javascript://example.com/%0Aalert(1)' ) );
+	}
+
+	public function test_validate_url_file_scheme(): void {
+		$this->assertSame( '', validate_url( 'mp4', 'file:///etc/passwd' ) );
+	}
+
+	public function test_validate_url_http_schemes(): void {
+		$this->assertSame( 'http://example.com/video.mp4', validate_url( 'mp4', 'http://example.com/video.mp4' ) );
+		$this->assertSame( 'https://example.com/video.mp4', validate_url( 'mp4', 'https://example.com/video.mp4' ) );
+	}
+
+	public function test_validate_url_protocol_relative_upgraded(): void {
+		$this->assertSame( 'https://example.com/video.mp4', validate_url( 'mp4', '//example.com/video.mp4' ) );
+	}
+
+	public function test_validate_thumbnail_javascript_scheme(): void {
+		$this->assertSame( '', validate_thumbnail( 'javascript://example.com/image.jpg' ) );
+	}
 }

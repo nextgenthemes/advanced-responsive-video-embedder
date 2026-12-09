@@ -172,4 +172,48 @@ class Tests_ShortcodeVideoFiles extends WP_UnitTestCase {
 		$this->assertStringContainsString( '<track kind="subtitles" label="Deutsch" src="https://example.com/v-subtitles-de.vtt" srclang="de">', $output );
 		$this->assertStringContainsString( '<track kind="subtitles" label="Español" src="https://example.com/v-subtitles-es.vtt" srclang="es">', $output );
 	}
+
+	public function test_html5_source_url_is_escaped(): void {
+
+		$output = shortcode(
+			array(
+				'mp4' => 'https://example.com/video.mp4?x="onerror="alert(1)',
+			)
+		);
+
+		$this->assertStringNotContainsString( '"onerror="', $output );
+		$this->assertStringNotContainsString( '<script>alert', $output );
+		$this->assertStringContainsString(
+			'<source type="video/mp4" src="https://example.com/video.mp4?x=onerror=alert(1)">',
+			$output
+		);
+	}
+
+	public function test_html5_url_source_is_escaped(): void {
+
+		$output = shortcode(
+			array(
+				'url' => 'https://example.com/video.mp4?x="onerror="alert(1)#.mp4',
+			)
+		);
+
+		$this->assertStringNotContainsString( '"onerror="', $output );
+		$this->assertStringContainsString(
+			'<source type="video/mp4" src="https://example.com/video.mp4?x=onerror=alert(1)#.mp4">',
+			$output
+		);
+	}
+
+	public function test_video_sources_html_shortcode_attribute_is_ignored(): void {
+
+		$output = shortcode(
+			array(
+				'mp4'                => 'https://example.com/video.mp4',
+				'video_sources_html' => '<source type="video/mp4" src="https://evil.example/video.mp4">',
+			)
+		);
+
+		$this->assertStringNotContainsString( 'evil.example', $output );
+		$this->assertStringContainsString( '<source type="video/mp4" src="https://example.com/video.mp4">', $output );
+	}
 }

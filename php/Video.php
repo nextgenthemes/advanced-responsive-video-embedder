@@ -699,7 +699,11 @@ class Video {
 				);
 
 				$this->video_sources[]     = $source;
-				$this->video_sources_html .= sprintf( '<source type="%s" src="%s">', $source['type'], $source['src'] );
+				$this->video_sources_html .= sprintf(
+					'<source type="%s" src="%s">',
+					esc_attr( $source['type'] ),
+					esc_url( $source['src'] )
+				);
 
 				if ( empty( $this->first_video_file ) ) {
 					$this->first_video_file = $this->$ext;
@@ -829,7 +833,12 @@ class Video {
 			throw new \Exception( esc_html( "'$prop_name' property does not exists" ) );
 		}
 
-		$url_args      = array_merge( VIDEO_FILE_EXTENSIONS, array( 'url' ) );
+		$url_args = array_merge( VIDEO_FILE_EXTENSIONS, array( 'url' ) );
+
+		for ( $n = 1; $n <= NUM_TRACKS; $n++ ) {
+			$url_args[] = "track_{$n}";
+		}
+
 		$type          = get_arg_type( $prop_name );
 		$property_type = ( new \ReflectionProperty( __CLASS__, $prop_name ) )->getType()->getName(); // @phpstan-ignore-line
 
