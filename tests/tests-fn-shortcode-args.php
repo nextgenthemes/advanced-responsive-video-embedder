@@ -4,6 +4,7 @@ declare(strict_types = 1);
 
 use function Nextgenthemes\ARVE\get_video_type;
 use function Nextgenthemes\ARVE\height_from_width_and_ratio;
+use function Nextgenthemes\ARVE\iframesrc_urlarg_autoplay;
 
 class Tests_Shortcode_Args extends WP_UnitTestCase {
 
@@ -39,5 +40,12 @@ class Tests_Shortcode_Args extends WP_UnitTestCase {
 
 	public function test_height_from_width_and_ratio_null(): void {
 		$this->assertSame( 0.0, height_from_width_and_ratio( 800, null ) );
+	}
+
+	public function test_iframesrc_urlarg_autoplay_tiktok(): void {
+		$src = 'https://www.tiktok.com/player/v1/7291715819325721861';
+
+		$this->assertSame( $src . '?autoplay=1', iframesrc_urlarg_autoplay( $src, 'tiktok', true ) );
+		$this->assertSame( $src . '?autoplay=0', iframesrc_urlarg_autoplay( $src, 'tiktok', false ) );
 	}
 }

@@ -6,6 +6,7 @@ use function Nextgenthemes\ARVE\sane_provider_name;
 use function Nextgenthemes\ARVE\yt_srcset;
 use function Nextgenthemes\ARVE\vimeo_referer;
 use function Nextgenthemes\ARVE\remove_youtube_si_param;
+use function Nextgenthemes\ARVE\oembed_html2src;
 
 class Tests_Oembed extends WP_UnitTestCase {
 
@@ -88,5 +89,33 @@ class Tests_Oembed extends WP_UnitTestCase {
 		$url      = 'https://vimeo.com/265932452';
 
 		$this->assertSame( $provider, remove_youtube_si_param( $provider, $url ) );
+	}
+
+	public function test_oembed_html2src_tiktok_uses_embed_product_id(): void {
+		$data = (object) [
+			'provider_name'    => 'TikTok',
+			'html'             => '<blockquote class="tiktok-embed" data-video-id="old-id"></blockquote>',
+			'embed_product_id' => '7291715819325721861',
+		];
+
+		$this->assertSame(
+			'https://www.tiktok.com/player/v1/7291715819325721861',
+			oembed_html2src( $data )
+		);
+	}
+
+	public function test_oembed_html2src_tiktok_without_embed_product_id_returns_error(): void {
+		$data = (object) [
+			'provider_name' => 'TikTok',
+			'html'          => '<blockquote class="tiktok-embed" data-video-id="7291715819325721861"></blockquote>',
+		];
+
+		$result = oembed_html2src( $data );
+
+		if ( is_wp_error( $result ) ) {
+			$this->assertSame( 'tiktok-video-id', $result->get_error_code() );
+		} else {
+			$this->fail( 'Expected a WP_Error when embed_product_id is missing.' );
+		}
 	}
 }

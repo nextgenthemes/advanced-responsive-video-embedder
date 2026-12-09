@@ -163,6 +163,7 @@ function iframesrc_urlarg_autoplay( string $src, string $provider, bool $autopla
 		case 'dailymotion':
 		case 'dailymotionlist':
 		case 'facebook':
+		case 'tiktok':
 		case 'vevo':
 		case 'viddler':
 		case 'vimeo':

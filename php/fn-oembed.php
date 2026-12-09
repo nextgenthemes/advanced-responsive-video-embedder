@@ -219,22 +219,25 @@ function yt_srcset( array $sizes ): string {
  */
 function oembed_html2src( object $data ) {
 
+	if ( 'TikTok' === $data->provider_name ) {
+
+		if ( ! empty( $data->embed_product_id ) ) {
+			return 'https://www.tiktok.com/player/v1/' . rawurlencode( (string) $data->embed_product_id );
+		}
+
+		return new WP_Error(
+			'tiktok-video-id',
+			__( 'Failed to extract tiktok video id from oembed data', 'advanced-responsive-video-embedder' )
+		);
+	}
+
 	if ( empty( $data->html ) ) {
 		return new WP_Error( 'no-oembed-html', __( 'No oembed html', 'advanced-responsive-video-embedder' ) );
 	}
 
 	$html = htmlspecialchars_decode( $data->html, ENT_COMPAT | ENT_HTML5 );
 
-	if ( 'TikTok' === $data->provider_name ) {
-
-		$tiktok_video_id = get_attribute_from_html_tag( array( 'class' => 'tiktok-embed' ), 'data-video-id', $html );
-
-		if ( $tiktok_video_id ) {
-			return 'https://www.tiktok.com/embed/v2/' . $tiktok_video_id;
-		} else {
-			return new WP_Error( 'tiktok-video-id', __( 'Failed to extract tiktok video id from oembed html', 'advanced-responsive-video-embedder' ), $html );
-		}
-	} elseif ( 'Facebook' === $data->provider_name ) {
+	if ( 'Facebook' === $data->provider_name ) {
 
 		$facebook_video_url = get_attribute_from_html_tag( array( 'class' => 'fb-video' ), 'data-href', $html );
 
@@ -247,29 +250,29 @@ function oembed_html2src( object $data ) {
 				$html
 			);
 		}
-	} else {
-		$iframe_src = get_attribute_from_html_tag( array( 'tag_name' => 'iframe' ), 'src', $html );
+	}
+
+	$iframe_src = get_attribute_from_html_tag( array( 'tag_name' => 'iframe' ), 'src', $html );
+
+	if ( $iframe_src ) {
+
+		$iframe_src = valid_url( $iframe_src );
 
 		if ( $iframe_src ) {
-
-			$iframe_src = valid_url( $iframe_src );
-
-			if ( $iframe_src ) {
-				return $iframe_src;
-			} else {
-				return new WP_Error(
-					'facebook-video-id',
-					__( 'Invalid iframe src url', 'advanced-responsive-video-embedder' ),
-					$html
-				);
-			}
+			return $iframe_src;
 		} else {
 			return new WP_Error(
 				'iframe-src',
-				__( 'Failed to extract iframe src from this html', 'advanced-responsive-video-embedder' ),
+				__( 'Invalid iframe src url', 'advanced-responsive-video-embedder' ),
 				$html
 			);
 		}
+	} else {
+		return new WP_Error(
+			'iframe-src',
+			__( 'Failed to extract iframe src from this html', 'advanced-responsive-video-embedder' ),
+			$html
+		);
 	}
 }
 

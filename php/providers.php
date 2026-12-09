@@ -387,6 +387,7 @@ const PROVIDERS = array(
 	'tiktok' => array(
 		'name'           => 'TikTok',
 		'oembed'         => true,
+		'embed_url'      => 'https://www.tiktok.com/player/v1/%s',
 		'auto_thumbnail' => true,
 		'aspect_ratio'   => false,
 		'tests'          => array(
