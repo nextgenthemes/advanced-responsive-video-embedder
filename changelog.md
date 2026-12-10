@@ -3,6 +3,12 @@
 * [ARVE Pro changelog](https://nextgenthemes.com/plugins/arve-pro/#changelog)
 * [ARVE Random Videos changelog](https://nextgenthemes.com/plugins/arve-random-video/#changelog)
 
+### 2026-12-10 10.9.7 ###
+
+#### Fix ####
+
+* Missing `url` field for the author in the VideoObject structured data, as reported by Google Search Console. The author URL from oEmbed is now included, falling back to the site URL. See commit [6c2cb980] and ARVE Pro commit [ffa152ee].
+
 ### 2026-12-09 10.9.6 ###
 
 #### Fix ####
@@ -71,3 +77,5 @@
 [6c57a054]: https://github.com/nextgenthemes/advanced-responsive-video-embedder/commit/6c57a05428b4b17f8c89f72346eb5cb511c5163d
 [83ea6948]: https://github.com/nextgenthemes/wp-settings/commit/83ea694864d6502e8f60ffaddd24303988f88ae2
 [ed600245]: https://github.com/nextgenthemes/advanced-responsive-video-embedder/commit/ed600245a8dc6fc9a550d0fea4b306375ff36160
+[6c2cb980]: https://github.com/nextgenthemes/advanced-responsive-video-embedder/commit/6c2cb98091232f58188ef0aca55fdc5a76725861
+[ffa152ee]: https://github.com/nextgenthemes/arve-pro/commit/ffa152ee27deedbefbea7512dbb1fae5fd647a58
