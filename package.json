@@ -5,7 +5,7 @@
 		"start": "wp-scripts start --experimental-modules",
 		"build": "bash ./bin/build.sh",
 		"build-assets": "wp-scripts build --experimental-modules",
-		"test": "cd ../.. && phpunit --testsuite advanced-responsive-video-embedder; phpunit --testsuite advanced-responsive-video-embedder --group no-addons"
+		"test": "cd ../.. && phpunit --testsuite advanced-responsive-video-embedder --group no-addons && phpunit --testsuite arve-all"
 	},
 	"dependencies": {
 		"@wordpress/interactivity": "^8.3.0",
