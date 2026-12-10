@@ -66,6 +66,7 @@ class Video {
 	private string $align;
 	private ?string $aspect_ratio;
 	private string $author_name;
+	private string $author_url;
 	private string $brightcove_embed;
 	private string $brightcove_player;
 	private string $vimeo_secret;
@@ -1286,9 +1287,12 @@ class Video {
 	 */
 	private function add_author_to_seo( array $seo_data ): array {
 		if ( ! empty( $this->author_name ) ) {
+			$author_url = ! empty( $this->author_url ) ? valid_url( $this->author_url ) : null;
+
 			$seo_data['author'] = [
 				'@type' => 'Organization',
 				'name'  => $this->author_name,
+				'url'   => $author_url ?? home_url( '/' ),
 			];
 		}
 
